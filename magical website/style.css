@@ -1,0 +1,46 @@
+body {
+    background-color: #0d0221;
+    color: #f5f3ce;
+    font-family: 'Fantasy', cursive;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+.container {
+    padding: 50px;
+}
+header h1 {
+    font-size: 2.5em;
+    text-shadow: 0 0 10px #f0a500;
+}
+.intro p {
+    font-size: 1.2em;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    display: inline-block;
+    border-radius: 10px;
+}
+.magic-portal {
+    margin-top: 30px;
+}
+.magic-portal h2 {
+    font-size: 2em;
+    text-shadow: 0 0 5px #f0a500;
+}
+.portal {
+    width: 100px;
+    height: 100px;
+    margin: 20px auto;
+    background: radial-gradient(circle, #ff00ff, #5500aa);
+    border-radius: 50%;
+    box-shadow: 0 0 20px #ff00ff;
+    animation: glow 2s infinite alternate;
+}
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 10px #ff00ff;
+    }
+    100% {
+        box-shadow: 0 0 30px #ff00ff;
+    }
+}

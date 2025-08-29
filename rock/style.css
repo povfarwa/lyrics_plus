@@ -1,0 +1,147 @@
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #121212;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #1f1f1f;
+            padding: 1rem 5rem;
+        }
+
+        .nav-left a {
+            font-size: 1.8rem;
+            font-weight: bold;
+            font-family: fantasy;
+            text-decoration: none;
+            color: crimson;
+        }
+
+        .nav-middy ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            font-size: 1.3rem;
+            font-family: cursive;
+        }
+
+        .nav-middy ul li {
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .nav-middy ul li:hover {
+            color: crimson;
+        }
+
+        .nav-right img {
+            height: 3rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem;
+            text-align: center;
+            gap: 3rem;
+        }
+
+        .hero-left h1 {
+            font-size: 2.5rem;
+            color: crimson;
+            font-family: fantasy;
+        }
+
+        .hero-left p {
+            font-size: 1.2rem;
+            font-family: cursive;
+            max-width: 500px;
+        }
+
+        .hero-right img {
+            height: 25rem;
+            border-radius: 10px;
+        }
+
+        /* Rock Genres Section */
+        .sec-heading {
+            text-align: center;
+            font-size: 2rem;
+            background-color: #1f1f1f;
+            padding: 1rem;
+            margin: 3rem 0;
+            font-family: cursive;
+        }
+
+        .rock-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .genre-card {
+            background-color: #1f1f1f;
+            padding: 1rem;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .genre-card:hover {
+            transform: scale(1.05);
+        }
+
+        .genre-card h2 {
+            color: crimson;
+            font-family: fantasy;
+            margin: 1rem 0;
+        }
+
+        .genre-card p {
+            font-size: 1rem;
+            font-family: cursive;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1f1f1f;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .subscribe {
+            margin-top: 1rem;
+        }
+
+        .subscribe input {
+            padding: 0.5rem;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .subscribe button {
+            padding: 0.5rem 1rem;
+            background-color: crimson;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .subscribe button:hover {
+            background-color: darkred;
+        }

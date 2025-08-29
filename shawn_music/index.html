@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LyricPlus - Shawn Mendes</title>
+    <style>
+        /* CSS Variables for a consistent color scheme */
+        :root {
+            --primary-color: #A27B5C;
+            --secondary-color: #2C3930;
+            --tertiary-color: #3F4F44;
+            --accent-color: #8B5E3C;
+            --text-light: white;
+            --card-bg: #2C3930;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: #f0f0f0;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--secondary-color);
+            height: 5rem;
+            padding: 0 2rem;
+        }
+        
+        .nav-left a {
+            font-size: 1.6rem;
+            color: var(--text-light);
+            font-family: fantasy;
+            text-decoration: none;
+        }
+
+        .nav-middy ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            font-family: cursive;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-right img {
+            height: 4rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4rem;
+            padding: 5rem 2rem;
+            flex-wrap: wrap;
+            background-color: white;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .hero-left {
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .hero-left h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            font-family: fantasy;
+            margin-top: 0;
+        }
+
+        .hero-left p {
+            font-size: 1.2rem;
+            color: var(--tertiary-color);
+            font-family: cursive;
+            margin: 1rem 0;
+        }
+
+        .hero-right img {
+            height: 27rem;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .hero-right img:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Songs Section */
+        .sec-heading {
+            font-family: cursive;
+            color: var(--text-light);
+            text-align: center;
+            margin: 5rem 0 3rem;
+            background-color: var(--tertiary-color);
+            font-size: 2rem;
+            padding: 0.5rem;
+        }
+
+        .songs-section {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            padding: 2rem;
+        }
+
+        .song-card {
+            background-color: var(--card-bg);
+            color: var(--text-light);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            width: 300px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .song-card:hover {
+            transform: scale(1.05);
+        }
+
+        .song-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .song-card h2 {
+            font-family: fantasy;
+            font-size: 1.5rem;
+            margin: 0.5rem 0;
+            color: var(--primary-color);
+        }
+
+        .song-card p {
+            font-family: cursive;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            flex-grow: 1; /* Makes the paragraph fill the space */
+        }
+        
+        .play-button {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s, transform 0.2s;
+            margin-top: 1rem;
+        }
+
+        .play-button:hover {
+            background-color: var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background-color: #666;
+            border-radius: 4px;
+            margin: 1rem 0;
+            cursor: pointer;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 4px;
+            transition: width 0.1s linear;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 5rem;
+            color: var(--text-light);
+        }
+
+        .subscribe {
+            margin-top: 1rem;
+        }
+
+        .subscribe input {
+            padding: 0.5rem;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .subscribe button {
+            padding: 0.5rem 1rem;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .subscribe button:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                height: auto;
+                padding: 1rem;
+            }
+
+            .nav-middy ul {
+                gap: 1rem;
+                font-size: 1.2rem;
+            }
+
+            .nav-right {
+                display: none;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .hero-right img {
+                height: 20rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="nav-left">
+            <a href="http://127.0.0.1:5500/index.html">
+                LyricPlus
+            </a>
+        </div>
+        <div class="nav-middy">
+            <ul>
+                <li>Home</li>
+                <li>Playlist</li>
+                <li>Trending</li>
+                <li>Artists</li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <img src="images/logo.png.png" alt="Logo">
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-left">
+            <h1>Feel the Vibes of Shawn Mendes</h1>
+            <p>
+                Lose yourself in the soulful melodies of Shawn Mendes. From heartfelt ballads to catchy pop anthems, explore the lyrics that connect with every emotion. Every chord tells a story, every line creates a feeling—experience the magic of Shawn.
+            </p>
+        </div>
+        <div class="hero-right">
+            <img src="images/hero.jpg.jfif" alt="Shawn Mendes">
+        </div>
+    </div>
+
+    <!-- Songs Section -->
+    <h1 class="sec-heading">Shawn Mendes's Best Songs</h1>
+
+    <div class="songs-section">
+        <div class="song-card">
+            <img src="images/shawn1.jpg.jfif" alt="There's Nothing Holdin' Me Back album cover">
+            <h2>There's Nothing Holdin' Me Back</h2>
+            <p>
+                A vibrant and upbeat track with a powerful message about living life to the fullest and not letting anything hold you back. It's an anthem of liberation and confidence.
+            </p>
+            <button class="play-button">Play</button>
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            <audio src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+        </div>
+
+        <div class="song-card">
+            <img src="images/shawn2.jpg.jfif" alt="In My Blood album cover">
+            <h2>In My Blood</h2>
+            <p>
+                A raw and powerful anthem about battling anxiety and mental health struggles. The lyrics are deeply personal and have resonated with many listeners, making it a source of comfort and strength.
+            </p>
+            <button class="play-button">Play</button>
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            <audio src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+        </div>
+
+        <div class="song-card">
+            <img src="images/shawn3.jpg.jfif" alt="Treat You Better album cover">
+            <h2>Treat You Better</h2>
+            <p>
+                A pop hit with a catchy beat and a straightforward message of devotion. The song is a plea to a girl to leave a bad relationship for someone who can "treat you better."
+            </p>
+            <button class="play-button">Play</button>
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            <audio src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"></audio>
+        </div>
+
+        <div class="song-card">
+            <img src="images/shawn4.jpg.jfif" alt="Stitches album cover">
+            <h2>Stitches</h2>
+            <p>
+                A breakout hit that catapulted Shawn to global fame. The song tells a heartbreaking story of being left in pain and needing "stitches" to heal from a breakup.
+            </p>
+            <button class="play-button">Play</button>
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            <audio src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"></audio>
+        </div>
+
+        <div class="song-card">
+            <img src="images/shawn5.jpg.jfif" alt="Señorita album cover">
+            <h2>Señorita</h2>
+            <p>
+                A Latin-infused collaboration with Camila Cabello, this song became a massive global hit. Its sultry rhythm and romantic lyrics make it a perfect dance-pop track.
+            </p>
+            <button class="play-button">Play</button>
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            <audio src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"></audio>
+        </div>
+
+        <div class="song-card">
+            <img src="images/shawn6.jpg.jpg" alt="Mercy album cover">
+            <h2>Mercy</h2>
+            <p>
+                A dramatic and emotional rock ballad about pleading for a lover to have "mercy" on his heart. The powerful vocals and crescendo make it a fan favorite.
+            </p>
+            <button class="play-button">Play</button>
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            <audio src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3"></audio>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 LyricPlus | Stay updated with the latest lyrics!</p>
+        <div class="subscribe">
+            <input type="email" placeholder="Enter your email">
+            <button>Subscribe</button>
+        </div>
+    </footer>
+
+    <script>
+        // Get all audio elements and buttons
+        const audioElements = document.querySelectorAll('audio');
+        const playButtons = document.querySelectorAll('.play-button');
+
+        // Add event listener to each button
+        playButtons.forEach(button => {
+            const songCard = button.closest('.song-card');
+            const audioElement = songCard.querySelector('audio');
+            const progressBar = songCard.querySelector('.progress-bar');
+            const progressContainer = songCard.querySelector('.progress-container');
+
+            button.addEventListener('click', () => {
+                // Check if the audio is currently playing
+                if (audioElement.paused) {
+                    // Pause all other songs first
+                    audioElements.forEach(otherAudio => {
+                        if (otherAudio !== audioElement && !otherAudio.paused) {
+                            otherAudio.pause();
+                            otherAudio.closest('.song-card').querySelector('.play-button').textContent = 'Play';
+                        }
+                    });
+
+                    // Play the current song and handle any potential errors
+                    audioElement.play().catch(e => {
+                        // The AbortError happens when play() is interrupted by pause() or user action.
+                        // We can safely catch it to prevent an unhandled promise rejection.
+                        console.log("Playback interrupted or user interaction needed:", e.name);
+                        // Reset button text in case of error
+                        button.textContent = 'Play';
+                    });
+                    
+                    button.textContent = 'Pause';
+                } else {
+                    // Pause the current song
+                    audioElement.pause();
+                    button.textContent = 'Play';
+                }
+            });
+
+            // Update progress bar as song plays
+            audioElement.addEventListener('timeupdate', () => {
+                if (isFinite(audioElement.duration)) {
+                    const progress = (audioElement.currentTime / audioElement.duration) * 100;
+                    progressBar.style.width = progress + '%';
+                }
+            });
+            
+            // Allow seeking by clicking on the progress bar
+            progressContainer.addEventListener('click', (e) => {
+                if (isFinite(audioElement.duration)) {
+                    const clickPosition = e.offsetX;
+                    const containerWidth = progressContainer.offsetWidth;
+                    const seekTime = (clickPosition / containerWidth) * audioElement.duration;
+                    audioElement.currentTime = seekTime;
+                }
+            });
+
+            // Add an event listener to handle when the song ends
+            audioElement.addEventListener('ended', () => {
+                button.textContent = 'Play';
+                progressBar.style.width = '0%';
+            });
+        });
+    </script>
+
+</body>
+</html>

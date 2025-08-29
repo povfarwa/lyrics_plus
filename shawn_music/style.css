@@ -1,0 +1,152 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #3F4F44;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #2C3930;
+    padding: 1rem 5rem;
+}
+
+.nav-left a {
+    font-size: 1.8rem;
+    font-weight: bold;
+    font-family: fantasy;
+    color: white;
+    text-decoration: none;
+}
+
+.nav-middy ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    font-size: 1.3rem;
+    font-family: cursive;
+}
+
+.nav-middy ul li {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-middy ul li:hover {
+    color: #A27B5C;
+}
+
+.nav-right img {
+    height: 3rem;
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+    text-align: center;
+    gap: 3rem;
+}
+
+.hero-left h1 {
+    font-size: 2.5rem;
+    color: #A27B5C;
+    font-family: fantasy;
+}
+
+.hero-left p {
+    font-size: 1.2rem;
+    font-family: cursive;
+    max-width: 500px;
+}
+
+.hero-right img {
+    height: 25rem;
+    border-radius: 10px;
+}
+
+/* Songs Section */
+.sec-heading {
+    text-align: center;
+    font-size: 2rem;
+    background-color: #2C3930;
+    padding: 1rem;
+    margin: 3rem 0;
+    font-family: cursive;
+}
+
+.songs-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.song-card {
+    background-color: #2C3930;
+    padding: 1rem;
+    border-radius: 10px;
+    width: 300px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.song-card:hover {
+    transform: scale(1.05);
+}
+
+.song-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.song-card h2 {
+    color: #A27B5C;
+    font-family: fantasy;
+    margin: 1rem 0;
+}
+
+.song-card p {
+    font-size: 1rem;
+    font-family: cursive;
+}
+
+/* Footer */
+footer {
+    background-color: #2C3930;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+.subscribe {
+    margin-top: 1rem;
+}
+
+.subscribe input {
+    padding: 0.5rem;
+    border-radius: 5px;
+    border: none;
+}
+
+.subscribe button {
+    padding: 0.5rem 1rem;
+    background-color: #A27B5C;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.subscribe button:hover {
+    background-color: #8C5F3F;
+}
